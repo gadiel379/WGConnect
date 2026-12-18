@@ -1,0 +1,8 @@
+*.conf
+*.key
+*.gpg
+.env*
+profiles.json
+__pycache__/
+*.pem
+*.log

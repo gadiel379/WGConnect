@@ -1,0 +1,6 @@
+[Unit]
+Description=WG Connect - Vigilar perfiles
+[Path]
+PathChanged=/etc/wgconnect2/profiles.json
+[Install]
+WantedBy=multi-user.target

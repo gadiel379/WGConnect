@@ -1,0 +1,6 @@
+[Unit]
+Description=WG Connect - Actualizar interfaces propias
+After=NetworkManager.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/wgc2-nm-sync
