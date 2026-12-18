@@ -4,6 +4,12 @@
 
 Cliente para túneles WireGuard IPv4 con un solo par por perfil y rutas privadas. El servicio systemd funciona sin escritorio. El menú GNOME 46 y 50 muestra el estado del último intercambio, tráfico y controles por perfil. Arquitectura centralizada. No incluye servidor, Windows ni Mesh.
 
+<p align="center">
+  <img src="docs/wgconnect.png" width="620" alt="Menú de WGConnect en Ubuntu con un perfil activo y con varios perfiles, gráfica de tráfico y controles de reconexión e inicio automático">
+  <br>
+  <em>Vista previa en Ubuntu con uno y varios perfiles. Datos de ejemplo.</em>
+</p>
+
 ## Instalación limpia
 
 ### Ubuntu con GNOME 46 o 50
