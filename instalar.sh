@@ -18,12 +18,19 @@ wgconnect_instalar() (
     trap 'rm -f -- "$dir/WGConnect-1.0-RC3.py"; rmdir -- "$dir"' EXIT
     cd "$dir"
     archivo=WGConnect-1.0-RC3.py
-    ref=a404a468affa7c1bd85a8c14521e1eddb40e5f02
-    suma=97f8b90d79df4f64c111d9c5ebb649dc9d16b5a65c8c66721eb0314a3f300904
+    ref=f42cc05ca655be9439d739684862e9f0d5d330bb
+    suma=01cc0d812007c4bb5e2f1ed49bc283743e2b46f1c19404dec08e6686d1962470
+    echo '========================================'
+    echo '          WGConnect V1.0 RC3'
+    echo ' Creado y desarrollado por'
+    echo ' Ing. Gadiel A. Ortiz Gutiérrez'
+    echo '========================================'
     curl -fsSL --proto '=https' --retry 2 -o "$archivo" "https://raw.githubusercontent.com/gadiel379/WGConnect/$ref/$archivo"
-    echo "$suma  $archivo" | sha256sum -c -
-    if [[ $modo == ubuntu ]]; then python3 -I "$archivo" plan; fi
-    sudo python3 -I "$archivo" "$modo"
+    echo "$suma  $archivo" | sha256sum --quiet -c -
+    echo "✓ Integridad verificada"
+    if [[ $modo == ubuntu ]]; then python3 -I "$archivo" plan --lanzador; fi
+    sudo python3 -I "$archivo" "$modo" --lanzador
+    echo "Instalación completada correctamente."
     if [[ $modo == ubuntu ]]; then
         if [[ -z ${SSH_CONNECTION:-} ]] && /usr/bin/python3 -I - <<'PY'
 from gi.repository import Gio
@@ -41,7 +48,7 @@ PY
         then
             echo 'Menú WG preparado. Guarda tu trabajo, cierra sesión y vuelve a entrar.'
         else
-            echo 'Instalación completada. En el escritorio, tras volver a iniciar sesión, habilita las extensiones y ejecuta: gnome-extensions enable wgconnect@local'
+            echo 'En el escritorio, cierra sesión y vuelve a entrar. Si falta WG, habilita las extensiones y ejecuta gnome-extensions enable wgconnect@local'
         fi
     fi
 )
