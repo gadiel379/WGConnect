@@ -27,7 +27,7 @@ def verify():
         print(p,'coincide' if same else 'diferente o ausente')
     for test in ('is-active','is-enabled'):
         yes=sp.call(['systemctl',test,'--quiet','wgconnect2.service'])==0
-        print(test,yes);ok &= yes
+        print(('✓ ' if yes else '✗ ') + ('Servicio activo' if test=='is-active' else 'Inicio automático del servicio habilitado'));ok &= yes
     try:
         rows=json.loads(S.read_text())
         print('Perfiles detectados',len(rows))
@@ -54,14 +54,14 @@ def put(p,s,mode):
 def installed(x):
     return sp.run(['dpkg-query','-W','-f=${db:Status-Status}',x],capture_output=True,text=True).stdout=='installed'
 def plan():
-    print('GNOME',version(),flush=True)
+    print('✓ GNOME',version(),'detectado',flush=True)
     if version() not in ('46','50'):sys.exit('Versión sin soporte')
     for p in [D,E,N,P,*files(True,True,'test',1000),S.parent,U/'wgconnect.service',B/'wgconnect']:
         if os.path.lexists(p):sys.exit('Ruta ocupada '+str(p))
     missing=[x for x in ['wireguard-tools','iproute2','zenity','pkexec','polkitd'] if not installed(x)]
     if missing:run('apt-get','-s','install','--no-upgrade','--no-remove','--no-install-recommends',*missing)
-    else:print('Dependencias instaladas')
-def install(desktop):
+    else:print('✓ Dependencias instaladas')
+def install(desktop, launcher=False):
     if os.geteuid():sys.exit('Ejecuta con sudo.')
     uid=int(os.getenv('SUDO_UID','0'));user=pwd.getpwuid(uid).pw_name
     if desktop and (not uid or not shutil.which('gnome-shell') or version() not in ('46','50')):
@@ -104,7 +104,8 @@ def install(desktop):
         for n in ('ready','status.json'):(S.parent/n).unlink(missing_ok=True)
         if S.parent.exists() and not any(S.parent.iterdir()):S.parent.rmdir()
         raise
-    print('WGConnect 1.0 RC3 instalado.')
+    if launcher:return
+    print('Instalación completada correctamente.')
     if desktop:print('Cierra sesión, vuelve a entrar y ejecuta gnome-extensions enable wgconnect@local')
 def maintain(remove):
     if os.geteuid():sys.exit('Usa sudo.')
@@ -163,12 +164,16 @@ def maintain(remove):
         raise
     print('Actualización completada')
 if __name__=='__main__':
-    print('WGConnect · Creado y desarrollado por Ing. Gadiel A. Ortiz Gutiérrez')
     args=sys.argv[1:]
+    launcher=args in (['ubuntu','--lanzador'],['consola','--lanzador'],['plan','--lanzador'])
+    if launcher:args=args[:1]
+    else:
+        print('WGConnect V1.0 RC3')
+        print('Creado y desarrollado por Ing. Gadiel A. Ortiz Gutiérrez',flush=True)
     for key in ('new25','nm','helper25'):compile(src[key],key,'exec')
     if args==['plan']:plan()
     elif args==['verificar']:sys.exit(0 if verify() else 1)
-    elif args in (['ubuntu'],['consola']):install(args==['ubuntu'])
+    elif args in (['ubuntu'],['consola']):install(args==['ubuntu'],launcher)
     elif args==['actualizar']:maintain(False)
     elif args==['desinstalar']:maintain(True)
     elif args==['prueba']:print('Sintaxis Python correcta')
