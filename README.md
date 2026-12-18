@@ -6,34 +6,46 @@ Cliente para túneles WireGuard IPv4 con un solo par por perfil y rutas privadas
 
 ## Instalación limpia
 
-Descarga WGConnect-1.0-RC3.py de una fuente confiable. Revisa el código antes de darle privilegios. Requiere Python 3.10+, systemd, APT y soporte WireGuard. Usa índices APT vigentes. El instalador solicita las dependencias ausentes y deja los perfiles vacíos. No sobrescribe instalaciones existentes.
-
 ### Ubuntu con GNOME 46 o 50
 
-Para descargar e instalar esta versión desde GitHub en un directorio temporal, ejecuta como usuario del escritorio. Necesitas curl. Si la suma SHA-256 cambia, la instalación se detiene.
+Elige una sola opción. Ejecuta desde la terminal de tu escritorio como usuario normal. Necesitas Bash, curl, sudo, Python 3.10+, systemd, APT con índices vigentes y soporte WireGuard. El instalador se detiene si detecta una instalación previa.
+
+**Opción 1 · Descargar e instalar en un comando**
 
 ```bash
-( d=$(mktemp -d) && cd "$d" && curl -fsSLo WGConnect-1.0-RC3.py https://raw.githubusercontent.com/gadiel379/WGConnect/main/WGConnect-1.0-RC3.py && echo "97f8b90d79df4f64c111d9c5ebb649dc9d16b5a65c8c66721eb0314a3f300904  WGConnect-1.0-RC3.py" | sha256sum -c - && python3 -I WGConnect-1.0-RC3.py plan && sudo python3 -I WGConnect-1.0-RC3.py ubuntu )
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/gadiel379/WGConnect/main/instalar.sh)"
 ```
 
-Si ya descargaste el instalador, ejecuta desde la carpeta de descarga:
+**Opción 2 · Guardar el lanzador y ejecutarlo cuando quieras**
+
+Descarga en la carpeta actual con un nombre disponible.
 
 ```bash
-python3 -I WGConnect-1.0-RC3.py plan && sudo python3 -I WGConnect-1.0-RC3.py ubuntu
+curl -fsSL https://raw.githubusercontent.com/gadiel379/WGConnect/main/instalar.sh -o instalar-wgconnect.sh
 ```
 
-Guarda tu trabajo, cierra sesión y vuelve a entrar. Desde el escritorio ejecuta:
+Puedes revisar el archivo con `less instalar-wgconnect.sh`. Para instalar desde esa misma carpeta:
+
+```bash
+bash instalar-wgconnect.sh
+```
+
+Ambas opciones necesitan Internet. El [lanzador](instalar.sh) descarga el instalador RC3 de una revisión fija, verifica su SHA-256, ejecuta la comprobación previa y solicita sudo. Solo ejecuta código de confianza. La verificación cubre el instalador Python. El lanzador se obtiene de la rama main.
+
+Guarda tu trabajo, cierra sesión y vuelve a entrar. Si aparece **Menú WG preparado**, busca **WG → Importar .conf**. Si la activación queda pendiente, comprueba que las extensiones estén habilitadas y ejecuta en el escritorio:
 
 ```bash
 gnome-extensions enable wgconnect@local
 gnome-extensions info wgconnect@local
 ```
 
-Para Debian o Raspberry Pi OS con systemd, solo consola experimental:
+### Debian y Raspberry Pi OS · Consola experimental
 
 ```bash
-sudo python3 -I WGConnect-1.0-RC3.py consola
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/gadiel379/WGConnect/main/instalar.sh)" -- consola
 ```
+
+Para mantenimiento, guarda el [instalador Python](WGConnect-1.0-RC3.py) y [SHA256SUMS](SHA256SUMS) en la misma carpeta. Verifica con `sha256sum -c SHA256SUMS`.
 
 ## Perfiles
 
